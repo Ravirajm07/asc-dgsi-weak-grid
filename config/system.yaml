@@ -4,25 +4,57 @@ network:
   f_nom_hz: 60.0
   v_nom_kv: 345.0
   study_poi_bus_name: "POI_40"
-  anchor_bus_idx: 28        # 0-based pandapower index for IEEE 39 bus 29
+  anchor_bus_idx: 24        # 0-based pandapower index for IEEE 39 Bus 25
   tie_line:
-    r_pu_100: 0.0045
-    x_pu_100: 0.0450        # X/R = 10 weak corridor
-    b_pu_100: 0.020
+    r_pu_100: 0.0004
+    x_pu_100: 0.0032        # X/R = 8.0 corridor tie to POI_40
+    b_pu_100: 0.015
     max_i_ka: 2.5
   candidate_poi_bus_names:
+    - "Bus_16"
+    - "Bus_25"
     - "Bus_26"
     - "Bus_28"
     - "Bus_29"
-    - "Bus_37"
-    - "Bus_38"
     - "POI_40"
   sg_subtransient_xdpp_pu: 0.20
   sg_ra_pu: 0.003
   sg_base_mva_default: 800.0
+  sg_avr_droop_gain_pu: 15.0
+  wscr_coupling_weight: 0.35
   # Order in which synchronous generators (1-based IEEE 39 bus numbers) are progressively displaced
-  # Bus 31 is slack and always retained; others displaced as penetration increases
-  sg_displacement_order: [39, 38, 37, 36, 35, 34, 33, 32, 30]
+  # Bus 31 is slack and always retained; Bus 32 (distant western grid) is retained longest
+  sg_displacement_order: [39, 38, 37, 30, 36, 35, 34, 33, 32]
+  dispatch:
+    rho_min_clip: 0.05
+    rho_max_clip: 0.95
+    rho_ramp_start: 0.15
+    rho_ramp_span: 0.78
+    slack_share: 0.30
+    sg_rating_multiplier: 1.15
+    sg_rating_min_mva: 400.0
+    study_p_max_ratio: 0.92
+    study_p_base_ratio: 0.35
+    study_p_slope_ratio: 0.55
+    study_p_min_mw: 240.0
+    gfl_q_slope: 0.14
+    gfl_q_droop_gain: 6.0
+    gfl_q_droop_cap: 0.75
+    hyb_q_coeff: 0.02
+    gfm_q_coeff: -0.06
+    sec_q_base: 0.04
+    sec_q_slope: 0.08
+    sec_vm_set: 1.015
+    sec_q_lim_ratio: 0.50
+    sg_vm_cap_pu: 1.010
+    slack_vm_pu: 1.005
+    syncon_q_max_ratio: 0.65
+    syncon_q_base_ratio: 0.28
+    syncon_q_slope_ratio: 0.28
+    syncon_droop_pss_gain: 12.0
+    syncon_droop_nopss_gain: 7.0
+    gfm_droop_gain: 5.0
+    gfm_fault_support_ratio: 0.30
 
 ibr:
   rated_mva: 800.0
@@ -45,6 +77,9 @@ ibr:
     kv_i_pu: 18.0
     q_droop_pu: 0.02       # small reactive droop; weak GFL voltage rise under high penetration
     delay_ms: 40.0
+    outer_p_gain: 0.35
+    outer_v_gain: 0.30
+    cf_shunt_scale: 0.35
   gfm:
     virtual_inertia_s: 4.0
     virtual_damping_pu: 0.85
@@ -55,6 +90,7 @@ ibr:
     ki_p_pu: 1.0
     ki_i_pu: 32.0
     delay_ms: 15.0
+    damping_scale: 0.65
   hybrid:
     gfm_share: 0.50
 
@@ -62,6 +98,7 @@ syncon:
   default_mvar: 0.0
   xdpp_pu: 0.16            # on SynCon MVA base
   xdp_pu: 0.28
+  xd_pu: 1.15
   ra_pu: 0.004
   h_s: 1.8
   d_pu: 2.2
@@ -87,3 +124,12 @@ dynamics:
   impedance_f_max_hz: 100.0
   impedance_n_points: 120
   osc_freq_min_rad_s: 0.1
+  sg_base_inertia_s: 6.5
+  sg_inertia_displacement_coeff: 0.78
+  sg_base_damping_pu: 2.2
+  sg_damping_displacement_coeff: 0.55
+  delay_filter_num: 4.0
+  gfm_voltage_tau_offset_s: 0.06
+  gfl_v_min_clamp_pu: 0.45
+  poi_freq_sg_weight: 0.65
+  poi_freq_sc_weight: 0.35

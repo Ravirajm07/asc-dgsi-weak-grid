@@ -8,9 +8,8 @@ The source paper (`docs/Grid_Strength.pdf`) states that *"the specific IEEE bus-
 
 - **Base network:** **IEEE 39-bus New England transmission system** (`pandapower.networks.case39()`, 100 MVA base, 345 kV transmission backbone, 10 synchronous generators at buses 30–39, 19 loads totaling ~6097 MW).
 - **Weak POI construction:**
-  - We select the northern/western weak-corridor region around **Bus 37 / Bus 25–26–28–29** (or extend Bus 29 via a dedicated radial/corridor 345 kV tie line to a new POI bus **Bus 40**, designated as the primary study POI $p^*$, with candidate multi-infeed POIs at Buses 26, 28, 29, 37, 38, and 40).
-  - Specifically, creating **POI Bus 40** connected via a long transmission corridor (configurable series impedance $Z_{line}$, base $X/R \approx 10$) from Bus 29 / Bus 26 allows clean, repeatable control of baseline $Z_{th,p}$ while embedding the POI inside the full 39-bus meshed AC power-flow and fault-level network.
-  - **Rationale:** Using `case39` provides realistic multi-machine interactions, multiple candidate POIs for Stage I screening ($\mathcal{P}$ and $\mathcal{P}_{weak}$), and multi-infeed coupling for WSCR, while the corridor to Bus 40 directly reproduces weak-POI voltage rise and fault-level degradation.
+  - We connect a dedicated POI bus (**POI_40**) to **Bus 25** via a 345 kV corridor tie line (`x_pu_100 = 0.0032`, `r_pu_100 = 0.0004`), with candidate multi-infeed POIs at Buses 16, 25, 26, 28, 29, and `POI_40`.
+  - **Rationale:** Bus 25 sits in the strong northern New England area (~6.1 GVA with all SGs online), so progressive displacement of synchronous units (Buses 39, 38, 37, ...) naturally drops `POI_40` AFL from ~5.8 GVA (25% IRES) down to ~1.45 GVA (90% IRES) while keeping the meshed 39-bus AC power flow convergent and physically realistic.
 
 ## 2. IRES Penetration Scaling & Synchronous Displacement (Cases C1–C6)
 
