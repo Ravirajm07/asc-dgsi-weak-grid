@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/plotly.d.ts","./src/types.ts","./src/components/gaugecard.tsx","./src/components/plotlychart.tsx","./src/pages/liveassessment.tsx","./src/pages/livemonitoring.tsx","./src/pages/networkscreening.tsx","./src/pages/planning.tsx","./src/pages/resultsreproduction.tsx"],"version":"5.9.3"}
