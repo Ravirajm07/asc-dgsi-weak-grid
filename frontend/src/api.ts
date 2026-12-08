@@ -1,6 +1,15 @@
 import type { AssessRequestPayload, AssessResponsePayload } from "./types";
 
-const BASE_URL = "";
+const BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+
+export function getMonitorWsUrl(): string {
+  if (BASE_URL) {
+    const wsBase = BASE_URL.replace(/^http/i, "ws");
+    return `${wsBase}/ws/monitor`;
+  }
+  const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
+  return `${proto}//${window.location.host}/ws/monitor`;
+}
 
 export async function postAssess(payload: AssessRequestPayload): Promise<AssessResponsePayload> {
   const res = await fetch(`${BASE_URL}/api/assess`, {
