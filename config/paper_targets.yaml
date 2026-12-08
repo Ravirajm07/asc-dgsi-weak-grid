@@ -1,0 +1,351 @@
+# Reported numerical values from Katkar & Patil (docs/Grid_Strength.pdf).
+# Used ONLY as:
+#   (1) Calibration objective targets (tuning allowed inputs on training split), and
+#   (2) "Paper (reported)" comparison columns alongside "Reproduced (computed)".
+
+table7:
+  C1:
+    afl_gva: 5.80
+    scr: 7.25
+    v_pu: 1.012
+    vsf: 0.018
+    zeta_min: 0.124
+    h2_norm: 1.12
+    eta_imp: 0.82
+    AFLI: 0.91
+    VSI: 0.94
+    DSI: 0.91
+    HSI: 0.92
+    ISI: 0.93
+  C2:
+    afl_gva: 4.10
+    scr: 4.10
+    v_pu: 1.038
+    vsf: 0.033
+    zeta_min: 0.096
+    h2_norm: 1.48
+    eta_imp: 0.64
+    AFLI: 0.73
+    VSI: 0.78
+    DSI: 0.76
+    HSI: 0.76
+    ISI: 0.76
+  C3:
+    afl_gva: 2.35
+    scr: 2.14
+    v_pu: 1.073
+    vsf: 0.061
+    zeta_min: 0.062
+    h2_norm: 2.14
+    eta_imp: 0.36
+    AFLI: 0.46
+    VSI: 0.51
+    DSI: 0.49
+    HSI: 0.49
+    ISI: 0.47
+  C4:
+    afl_gva: 1.45
+    scr: 1.81
+    v_pu: 1.108
+    vsf: 0.087
+    zeta_min: 0.031
+    h2_norm: 2.96
+    eta_imp: 0.18
+    AFLI: 0.31
+    VSI: 0.29
+    DSI: 0.22
+    HSI: 0.24
+    ISI: 0.23
+  C5:
+    afl_gva: 2.65
+    scr: 3.31
+    v_pu: 1.054
+    vsf: 0.046
+    zeta_min: 0.071
+    h2_norm: 1.82
+    eta_imp: 0.43
+    AFLI: 0.59
+    VSI: 0.68
+    DSI: 0.58
+    HSI: 0.61
+    ISI: 0.56
+  C6:
+    afl_gva: 2.90
+    scr: 3.63
+    v_pu: 1.039
+    vsf: 0.035
+    zeta_min: 0.098
+    h2_norm: 1.44
+    eta_imp: 0.58
+    AFLI: 0.64
+    VSI: 0.76
+    DSI: 0.78
+    HSI: 0.78
+    ISI: 0.72
+
+table8:
+  C1:
+    AFLI: 0.91
+    VSI: 0.94
+    DSI: 0.91
+    HSI: 0.92
+    ISI: 0.93
+    SCI: 0.00
+    CSI: 0.72
+    RPI: 0.86
+    reported_score: 0.77
+    equal_mean: 0.774
+    class: Secure
+  C2:
+    AFLI: 0.73
+    VSI: 0.78
+    DSI: 0.76
+    HSI: 0.76
+    ISI: 0.76
+    SCI: 0.00
+    CSI: 0.66
+    RPI: 0.68
+    reported_score: 0.64
+    equal_mean: 0.641
+    class: Acceptable
+  C3:
+    AFLI: 0.46
+    VSI: 0.51
+    DSI: 0.49
+    HSI: 0.49
+    ISI: 0.47
+    SCI: 0.00
+    CSI: 0.52
+    RPI: 0.43
+    reported_score: 0.42
+    equal_mean: 0.421
+    class: Marginal
+  C4:
+    AFLI: 0.31
+    VSI: 0.29
+    DSI: 0.22
+    HSI: 0.24
+    ISI: 0.23
+    SCI: 0.00
+    CSI: 0.38
+    RPI: 0.28
+    reported_score: 0.27
+    equal_mean: 0.244
+    class: Critical
+  C5:
+    AFLI: 0.59
+    VSI: 0.68
+    DSI: 0.58
+    HSI: 0.61
+    ISI: 0.56
+    SCI: 0.79
+    CSI: 0.45
+    RPI: 0.28
+    reported_score: 0.58
+    equal_mean: 0.568
+    class: Acceptable
+  C6:
+    AFLI: 0.64
+    VSI: 0.76
+    DSI: 0.78
+    HSI: 0.78
+    ISI: 0.72
+    SCI: 0.82
+    CSI: 0.82
+    RPI: 0.28
+    reported_score: 0.72
+    equal_mean: 0.700
+    class: Acceptable
+
+table9:
+  - label: "0 Mvar SynCon, GFL"
+    syncon_mvar: 0.0
+    mode: GFL
+    pll_hz: 20.0
+    scr_eff: 1.81
+    zeta_min: 0.031
+    eta_imp: 0.18
+    v_pu: 1.108
+    asc_dgsi: 0.27
+  - label: "100 Mvar SynCon, GFL"
+    syncon_mvar: 100.0
+    mode: GFL
+    pll_hz: 20.0
+    scr_eff: 2.34
+    zeta_min: 0.049
+    eta_imp: 0.29
+    v_pu: null
+    asc_dgsi: 0.41
+  - label: "200 Mvar SynCon, GFL"
+    syncon_mvar: 200.0
+    mode: GFL
+    pll_hz: 20.0
+    scr_eff: 2.87
+    zeta_min: 0.062
+    eta_imp: 0.37
+    v_pu: null
+    asc_dgsi: 0.51
+  - label: "300 Mvar SynCon, GFL"
+    syncon_mvar: 300.0
+    mode: GFL
+    pll_hz: 20.0
+    scr_eff: 3.31
+    zeta_min: 0.071
+    eta_imp: 0.43
+    v_pu: 1.054
+    asc_dgsi: 0.58
+  - label: "300 Mvar SynCon, GFL (12 Hz)"
+    syncon_mvar: 300.0
+    mode: GFL
+    pll_hz: 12.0
+    scr_eff: 3.31
+    zeta_min: 0.082
+    eta_imp: 0.51
+    v_pu: null
+    asc_dgsi: 0.65
+  - label: "300 Mvar SynCon, GFM"
+    syncon_mvar: 300.0
+    mode: GFM
+    pll_hz: null
+    scr_eff: 3.63
+    zeta_min: 0.098
+    eta_imp: 0.58
+    v_pu: 1.039
+    asc_dgsi: 0.72
+
+table10:
+  SCR:
+    accuracy: 78.4
+    misclass: 21.6
+    std: 3.8
+    ci_low: 77.0
+    ci_high: 79.8
+    runtime_s: 0.04
+    rank: 7
+  WSCR:
+    accuracy: 81.2
+    misclass: 18.8
+    std: 3.5
+    ci_low: 79.9
+    ci_high: 82.5
+    runtime_s: 0.06
+    rank: 6
+  Eigenvalue-only:
+    accuracy: 86.8
+    misclass: 13.2
+    std: 2.6
+    ci_low: 85.8
+    ci_high: 87.8
+    runtime_s: 0.82
+    rank: 3
+  H2-only:
+    accuracy: 84.7
+    misclass: 15.3
+    std: 2.9
+    ci_low: 83.6
+    ci_high: 85.8
+    runtime_s: 0.91
+    rank: 4
+  Impedance-only:
+    accuracy: 88.1
+    misclass: 11.9
+    std: 2.4
+    ci_low: 87.2
+    ci_high: 89.0
+    runtime_s: 1.14
+    rank: 2
+  SynCon-only:
+    accuracy: 83.5
+    misclass: 16.5
+    std: 3.1
+    ci_low: 82.3
+    ci_high: 84.7
+    runtime_s: 0.35
+    rank: 5
+  Full EMT screening:
+    accuracy: null
+    misclass: null
+    std: null
+    ci_low: null
+    ci_high: null
+    runtime_s: 12.80
+    rank: null
+  Proposed ASC-DGSI:
+    accuracy: 96.4
+    misclass: 3.6
+    std: 1.1
+    ci_low: 96.0
+    ci_high: 96.8
+    runtime_s: 0.31
+    rank: 1
+
+table11:
+  sweeps:
+    SCR:
+      range: [1.5, 7.5]
+      score_range: [0.24, 0.78]
+    IRES penetration:
+      range: [25.0, 90.0]
+      score_range: [0.77, 0.27]
+    PLL bandwidth:
+      range: [5.0, 25.0]
+      score_range: [0.74, 0.43]
+    SynCon size:
+      range: [0.0, 350.0]
+      score_range: [0.27, 0.61]
+    Cyber/control delay:
+      range: [10.0, 150.0]
+      score_range: [0.72, 0.49]
+    GFM virtual damping:
+      range: [0.1, 1.2]
+      score_range: [0.58, 0.74]
+  uncertainties:
+    Load demand:
+      variation: "+/-15%"
+      pm: 0.032
+      stable_pct: 96.1
+    IRES output:
+      variation: "+/-20%"
+      pm: 0.057
+      stable_pct: 94.8
+    Line impedance:
+      variation: "+/-10%"
+      pm: 0.049
+      stable_pct: 95.2
+    PLL bandwidth:
+      variation: "8-25 Hz"
+      pm: 0.081
+      stable_pct: 92.7
+    Cyber delay:
+      variation: "10-150 ms"
+      pm: 0.046
+      stable_pct: 94.1
+
+table12:
+  None:
+    accuracy: 96.4
+    drop_pp: 0.0
+  Without AFLI:
+    accuracy: 91.8
+    drop_pp: 4.6
+  Without VSI:
+    accuracy: 92.7
+    drop_pp: 3.7
+  Without DSI:
+    accuracy: 89.9
+    drop_pp: 6.5
+  Without HSI:
+    accuracy: 91.2
+    drop_pp: 5.2
+  Without ISI:
+    accuracy: 88.7
+    drop_pp: 7.7
+  Without SCI:
+    accuracy: 93.1
+    drop_pp: 3.3
+  Without CSI:
+    accuracy: 90.6
+    drop_pp: 5.8
+  Without RPI:
+    accuracy: 92.4
+    drop_pp: 4.0

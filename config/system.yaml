@@ -1,0 +1,89 @@
+# IEEE 39-Bus Modified Benchmark System & Component Defaults
+network:
+  base_mva: 100.0
+  f_nom_hz: 60.0
+  v_nom_kv: 345.0
+  study_poi_bus_name: "POI_40"
+  anchor_bus_idx: 28        # 0-based pandapower index for IEEE 39 bus 29
+  tie_line:
+    r_pu_100: 0.0045
+    x_pu_100: 0.0450        # X/R = 10 weak corridor
+    b_pu_100: 0.020
+    max_i_ka: 2.5
+  candidate_poi_bus_names:
+    - "Bus_26"
+    - "Bus_28"
+    - "Bus_29"
+    - "Bus_37"
+    - "Bus_38"
+    - "POI_40"
+  sg_subtransient_xdpp_pu: 0.20
+  sg_ra_pu: 0.003
+  sg_base_mva_default: 800.0
+  # Order in which synchronous generators (1-based IEEE 39 bus numbers) are progressively displaced
+  # Bus 31 is slack and always retained; others displaced as penetration increases
+  sg_displacement_order: [39, 38, 37, 36, 35, 34, 33, 32, 30]
+
+ibr:
+  rated_mva: 800.0
+  lcl_rf_pu: 0.012
+  lcl_lf_pu: 0.12
+  lcl_cf_pu: 0.045
+  trafo_r_pu: 0.008
+  trafo_x_pu: 0.10
+  i_max_pu: 1.15
+  dc_v_nom_pu: 1.0
+  dc_c_pu: 0.08
+  gfl:
+    pll_bw_hz: 20.0
+    pll_zeta: 0.707
+    ki_p_pu: 0.8
+    ki_i_pu: 28.0
+    kp_p_pu: 0.6
+    kp_i_pu: 8.0
+    kv_p_pu: 1.2
+    kv_i_pu: 18.0
+    q_droop_pu: 0.02       # small reactive droop; weak GFL voltage rise under high penetration
+    delay_ms: 40.0
+  gfm:
+    virtual_inertia_s: 4.0
+    virtual_damping_pu: 0.85
+    virtual_r_pu: 0.01
+    virtual_x_pu: 0.14
+    kv_p_pu: 1.6
+    kv_i_pu: 24.0
+    ki_p_pu: 1.0
+    ki_i_pu: 32.0
+    delay_ms: 15.0
+  hybrid:
+    gfm_share: 0.50
+
+syncon:
+  default_mvar: 0.0
+  xdpp_pu: 0.16            # on SynCon MVA base
+  xdp_pu: 0.28
+  ra_pu: 0.004
+  h_s: 1.8
+  d_pu: 2.2
+  t_d0p_s: 5.0
+  avr_ka: 120.0
+  avr_ta_s: 0.04
+  pss_gain: 4.5
+  pss_tw_s: 5.0
+  pss_t1_s: 0.15
+  pss_t2_s: 0.04
+  q_min_pu: -0.60
+  q_max_pu: 1.00
+
+screening:
+  scr_lim: 3.5
+  afl_lim_mva: 2800.0
+  gamma_lim: 0.45
+
+dynamics:
+  h2_disturbance_scale: [0.10, 0.08, 0.05]   # [dP_IBR, dP_load, d_theta_PLL]
+  h2_output_scale: [1.0, 2.5]                # [dV_p, df_p/f_0]
+  impedance_f_min_hz: 0.5
+  impedance_f_max_hz: 100.0
+  impedance_n_points: 120
+  osc_freq_min_rad_s: 0.1

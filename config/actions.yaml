@@ -1,0 +1,75 @@
+# Weakest-layer corrective actions (Table 4) and operator decision matrix (Table 13).
+
+layer_actions:
+  AFLI:
+    physical_meaning: "Static network strength and fault-level support"
+    weak_grid_indication: "Low fault level and high Thevenin impedance"
+    recommended_action: "Install SynCon, add GFM-BESS, reinforce network, revise connection capacity"
+    what_if_patch:
+      syncon_mvar_delta: 150.0
+  VSI:
+    physical_meaning: "POI voltage stiffness and reactive sensitivity"
+    weak_grid_indication: "Large voltage rise/drop under IRES injection"
+    recommended_action: "Add reactive support, tune volt-var control, use STATCOM/SynCon support"
+    what_if_patch:
+      syncon_mvar_delta: 100.0
+  DSI:
+    physical_meaning: "Small-signal damping margin"
+    weak_grid_indication: "Poor damping and oscillatory instability risk"
+    recommended_action: "Tune damping controller, enable GFM/VSG support, coordinate SynCon AVR/PSS"
+    what_if_patch:
+      control_mode: "GFM"
+      syncon_mvar_delta: 100.0
+  HSI:
+    physical_meaning: "Disturbance rejection and amplification"
+    weak_grid_indication: "High renewable/load disturbance amplification"
+    recommended_action: "Improve converter damping, add BESS smoothing, reduce renewable fluctuation"
+    what_if_patch:
+      gfm_virtual_damping_delta: 0.25
+      control_mode: "HYB"
+  ISI:
+    physical_meaning: "Frequency-domain interaction margin"
+    weak_grid_indication: "Converter-grid resonance and impedance instability"
+    recommended_action: "Retune PLL/current loop, add virtual impedance, modify filter/control bandwidth"
+    what_if_patch:
+      pll_bw_hz_target: 10.0
+      gfm_virtual_x_delta: 0.04
+  SCI:
+    physical_meaning: "Fault-level, damping, and impedance improvement"
+    weak_grid_indication: "Insufficient strengthening support"
+    recommended_action: "Increase SynCon size, relocate SynCon, improve excitation and damping control"
+    what_if_patch:
+      syncon_mvar_delta: 150.0
+  CSI:
+    physical_meaning: "Cyber-physical converter-control strength"
+    weak_grid_indication: "PLL, delay, or control-mode vulnerability"
+    recommended_action: "Reduce PLL bandwidth, reduce delay, improve PMU/SCADA quality, switch to GFM mode"
+    what_if_patch:
+      pll_bw_hz_target: 12.0
+      delay_ms_target: 20.0
+      control_mode: "GFM"
+  RPI:
+    physical_meaning: "Renewable penetration severity"
+    weak_grid_indication: "High local nonsynchronous penetration"
+    recommended_action: "Curtail active power, add storage, increase synchronous/GFM support"
+    what_if_patch:
+      penetration_delta_pct: -10.0
+      control_mode: "GFM"
+
+class_matrix:
+  Secure:
+    range: "[0.75, 1.00]"
+    risk_level: "Low"
+    recommended_action: "Normal operation and routine monitoring"
+  Acceptable:
+    range: "[0.55, 0.75)"
+    risk_level: "Moderate"
+    recommended_action: "Monitor POI voltage, damping, and impedance margin; prepare control support"
+  Marginal:
+    range: "[0.35, 0.55)"
+    risk_level: "High"
+    recommended_action: "Tune PLL, add reactive support, enable GFM mode, or schedule SynCon/BESS support"
+  Critical:
+    range: "[0.00, 0.35)"
+    risk_level: "Severe"
+    recommended_action: "Curtail IRES, dispatch/install SynCon, activate GFM-BESS, and review protection settings"

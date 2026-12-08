@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+data/processed/*.parquet
+data/processed/*.json
+data/raw/*.json
+reports/figures/*.png
+reports/figures/*.svg
+reports/tables/*
+frontend/node_modules/
+frontend/dist/
+.DS_Store

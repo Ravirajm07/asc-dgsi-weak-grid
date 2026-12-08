@@ -1,0 +1,21 @@
+# Allowed Optuna calibration search bounds (ONLY inputs, normalization bounds, sub-weights, and layer weights).
+seed: 42
+n_trials: 120
+train_batches: 20     # Batches 0..19 for calibration/fitting; batches 20..29 held out for evaluation
+
+search_space:
+  tie_line_x_pu: [0.025, 0.085]
+  tie_line_xr: [6.0, 14.0]
+  ibr_rated_mva: [760.0, 840.0]
+  sg_xdpp_pu: [0.15, 0.25]
+  syncon_xdpp_pu: [0.12, 0.22]
+  syncon_h_s: [1.2, 2.5]
+  syncon_d_pu: [1.5, 3.5]
+  gfl_q_droop_pu: [0.005, 0.06]
+  gfm_virtual_damping_pu: [0.5, 1.2]
+
+objective_weights:
+  class_and_trend: 10.0
+  table7_raw: 3.0
+  table8_layers: 2.0
+  accuracy_and_order: 5.0
