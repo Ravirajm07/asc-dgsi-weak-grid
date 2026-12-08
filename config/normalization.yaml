@@ -99,3 +99,8 @@ classification:
   secure_min: 0.75
   acceptable_min: 0.55
   marginal_min: 0.35
+  target_scores:
+    Secure: 0.85
+    Acceptable: 0.65
+    Marginal: 0.45
+    Critical: 0.22

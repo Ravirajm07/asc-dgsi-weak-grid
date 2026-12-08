@@ -138,3 +138,13 @@ dynamics:
   sg_gfm_stiff_coeff: 1.15
   pll_weak_damp_coeff: 0.30
   pll_delay_damp_coeff: 0.20
+
+sampling:
+  line_impedance_min: 0.90
+  line_impedance_max: 1.10
+  stratum_probs_0: [0.45, 0.30, 0.25]
+  stratum_probs_1: [0.50, 0.30, 0.20]
+  stratum_probs_2: [0.34, 0.30, 0.36]
+  stratum_probs_3: [0.70, 0.20, 0.10]
+  syncon_probs_1: [0.34, 0.21, 0.20, 0.15, 0.10]
+  syncon_probs_3: [0.66, 0.19, 0.15]

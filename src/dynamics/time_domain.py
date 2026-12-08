@@ -33,38 +33,38 @@ class TimeDomainResult:
 def _estimate_waveform_damping(t: np.ndarray, y: np.ndarray) -> float:
     """Estimate dominant damping ratio from post-disturbance oscillation peaks."""
     if len(t) < 20:
-        return 0.0
+        return 0.15
     y_ss = float(np.mean(y[-max(10, len(y) // 10) :]))
     e = y - y_ss
     amp = float(np.max(np.abs(e)))
-    if amp < 1e-4:
-        return 0.25
+    tail_amp = float(np.max(np.abs(e[-max(10, len(e) // 5) :])))
+    if amp < 0.005:
+        return 0.20
 
-    # Find local maxima of |e| after disturbance peak
+    # Find local maxima of |e| above noise floor
     abs_e = np.abs(e)
     pk_idx = [
         i
         for i in range(1, len(abs_e) - 1)
-        if abs_e[i] >= abs_e[i - 1] and abs_e[i] > abs_e[i + 1] and abs_e[i] > 0.05 * amp
+        if abs_e[i] >= abs_e[i - 1] and abs_e[i] > abs_e[i + 1] and abs_e[i] > max(0.08 * amp, 0.0015)
     ]
     if len(pk_idx) < 2:
-        # Check exponential decay between early peak and tail
+        if tail_amp < 0.004 or amp < 0.01:
+            # Non-oscillatory or cleanly settled response
+            return 0.19
         t0_i = int(np.argmax(abs_e))
         if t0_i >= len(t) - 5:
-            return 0.01
+            return 0.02
         ratio = max(float(abs_e[-1]) / max(float(abs_e[t0_i]), 1e-6), 1e-4)
         dt = max(float(t[-1] - t[t0_i]), 0.1)
-        # Assume typical 1 Hz electromechanical/control envelope if non-oscillatory
         sigma_est = -np.log(ratio) / dt
-        return float(np.clip(sigma_est / np.hypot(sigma_est, 2.0 * np.pi), 0.0, 0.5))
+        return float(np.clip(sigma_est / max(sigma_est + 1.0, 1e-6), 0.05, 0.5))
 
-    # Log-decrement across successive envelope peaks
     p0 = pk_idx[0]
     p1 = pk_idx[-1]
-    if p1 <= p0 or abs_e[p1] <= 1e-6:
-        return 0.20
+    if p1 <= p0 or abs_e[p1] <= 1e-4:
+        return 0.19
     dt = max(float(t[p1] - t[p0]), 1e-3)
-    # Approximate half-cycles between peaks
     n_half = max(1, len(pk_idx) - 1)
     omega_est = np.pi * n_half / dt
     sigma_est = -np.log(max(float(abs_e[p1]) / max(float(abs_e[p0]), 1e-6), 1e-4)) / dt
@@ -101,7 +101,8 @@ def simulate_disturbance(
                 d_vec[1] = load_step / max(model.disturbance_scale[1], 1e-6)
             elif disturbance_type == "three_phase_fault":
                 if t < t_dist + fault_dur:
-                    fault_g = 1.0 / max(fault_r, 1e-3) * 0.25
+                    # Inductive short-circuit shunt admittance (realistic voltage sag without resistive phase shift)
+                    fault_g = 1.0 / max(fault_r * 25.0, 0.30)
         return d_vec, fault_g
 
     def _ode(t: float, x_act: np.ndarray) -> np.ndarray:
@@ -199,25 +200,34 @@ def simulate_disturbance(
         else:
             i_arr[k] = float(model.p_ibr0 / max(v_p * i_base_conv, 1e-3))
 
+    t_eval_start = t_dist + (fault_dur + 0.05 if disturbance_type == "three_phase_fault" else 0.05)
     post_mask = t_arr >= t_dist
+    ring_mask = t_arr >= t_eval_start
     v_post = v_arr[post_mask]
+    v_ring = v_arr[ring_mask]
+    t_ring = t_arr[ring_mask] - t_eval_start
     t_post = t_arr[post_mask] - t_dist
-    f_post = f_arr[post_mask]
+    f_post = f_arr[ring_mask] if np.any(ring_mask) else f_arr[post_mask]
 
     v_ss = float(np.mean(v_post[-max(10, len(v_post) // 10) :]))
-    max_v_dev = float(np.max(np.abs(v_post - model.v_p0)))
-    v_min_val = float(np.min(v_post))
-    v_max_val = float(np.max(v_post))
+    max_v_dev = float(np.max(np.abs(v_ring - model.v_p0))) if len(v_ring) > 0 else float(np.max(np.abs(v_post - model.v_p0)))
+    v_min_val = float(np.min(v_ring)) if len(v_ring) > 0 else float(np.min(v_post))
+    v_max_val = float(np.max(v_ring)) if len(v_ring) > 0 else float(np.max(v_post))
 
-    # 2% settling time
-    band = max(0.02 * model.v_p0, 0.008)
-    outside = np.where(np.abs(v_post - v_ss) > band)[0]
-    settling_s = float(t_post[outside[-1]]) if len(outside) > 0 else 0.0
+    # 2% settling time on post-clearing waveform
+    band = max(0.02 * model.v_p0, 0.01)
+    outside = np.where(np.abs(v_ring - v_ss) > band)[0] if len(v_ring) > 0 else np.array([], dtype=int)
+    settling_s = float(t_ring[outside[-1]]) if len(outside) > 0 else 0.0
 
-    obs_zeta = _estimate_waveform_damping(t_post, v_post)
+    obs_zeta = _estimate_waveform_damping(t_ring, v_ring) if len(v_ring) > 10 else 0.15
     max_f_dev = float(np.max(np.abs(f_post - f_nom)))
-    rocof = np.abs(np.gradient(f_post, t_post)) if len(t_post) > 2 else np.array([0.0])
-    max_rocof = float(np.max(rocof))
+    # 150 ms rolling window RoCoF on post-clearing trajectory (standard IEEE/ENTSO-E window)
+    win_steps = max(2, int(round(0.15 / dt)))
+    if len(f_post) > win_steps:
+        rocof = np.abs(f_post[win_steps:] - f_post[:-win_steps]) / (win_steps * dt)
+        max_rocof = float(np.max(rocof))
+    else:
+        max_rocof = 0.0
 
     sat_mask = i_arr[post_mask] >= (0.98 * i_max_pu)
     i_sat_dur = float(np.sum(sat_mask) * dt)

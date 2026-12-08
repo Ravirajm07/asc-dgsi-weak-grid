@@ -271,10 +271,11 @@ class CoupledPOIModel:
         d_vsg, _, e_vsg = x_full[9], x_full[10], x_full[11]
         d_sc, _, eq_sc = x_full[12], x_full[13], x_full[14]
 
-        # Grid Norton branch
+        # Grid Norton branch (fault_shunt_g_pu represents mostly inductive short-circuit admittance G - j*4G)
         y_g_c = 1.0 / (self.r_th + 1j * self.x_th)
         e_g_c = eq_g * np.exp(1j * d_g)
-        y_tot = y_g_c + fault_shunt_g_pu + load_step_pu * 0.25
+        y_fault_c = fault_shunt_g_pu * (0.25 - 4.0j) if fault_shunt_g_pu > 0.0 else 0.0j
+        y_tot = y_g_c + y_fault_c + load_step_pu * 0.25
         i_tot = y_g_c * e_g_c - load_step_pu
 
         # SynCon Norton branch
@@ -386,8 +387,10 @@ class CoupledPOIModel:
             kp_pll = 2.0 * eff_zeta * w_pll
             ki_pll = w_pll**2
 
-            # q-axis voltage error in PLL frame: V_p * sin(theta_p - d_pll)
-            v_q_err = v_p * np.sin(theta_p - d_pll) + d_pll_noise
+            # q-axis voltage error in PLL frame: V_p * sin(theta_p - d_pll), attenuated under deep LVRT sag
+            lvrt_scale = min(1.0, (v_p / 0.67) ** 2) if fault_shunt_g_pu > 0.0 else 1.0
+            v_q_clean = v_p * np.sin(theta_p - d_pll) * lvrt_scale
+            v_q_err = v_q_clean + d_pll_noise
             dx[3] = kp_pll * v_q_err + ki_pll * xi_pll
             dx[4] = v_q_err
 
@@ -438,14 +441,14 @@ class CoupledPOIModel:
             dx[16] = (w_sc - x_pss / max(self.syncon_params.pss_tw_s, 1.0)) / max(self.syncon_params.pss_t2_s, 0.02)
 
         # Output z = [dV_p, df_p / f0] weighted by output_scale
-        # Note: strictly a function of states x only (no direct feedthrough D_d = 0)
+        # Note: strictly a function of states x and state-filtered load_dyn (D_d == 0)
         w_poi = w_g
         if self.gfm_share > 0.0:
             w_poi = 0.5 * w_g + 0.5 * w_vsg
         if self.syncon_params.mvar_rating > 0.0:
             w_poi = self._dyn_cfg["poi_freq_sg_weight"] * w_poi + self._dyn_cfg["poi_freq_sc_weight"] * w_sc
         if self.gfl_share > 0.0:
-            w_poi = w_poi + 0.12 * self.gfl_share * xi_pll
+            w_poi = w_poi + 0.05 * self.gfl_share * ((kp_pll * v_q_clean + ki_pll * xi_pll) / self.w_s)
 
         z = np.array(
             [
