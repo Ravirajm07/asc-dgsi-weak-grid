@@ -6,7 +6,12 @@ import numpy as np
 import pytest
 
 from src.index.actions import recommend_action
-from src.index.aggregator import classify_score, compute_asc_dgsi, equal_weights, fit_weights_constrained
+from src.index.aggregator import (
+    classify_score,
+    compute_asc_dgsi,
+    equal_weights,
+    fit_weights_constrained,
+)
 from src.index.layers import LayerScores, compute_sci
 from src.index.normalization import normalize_benefit, normalize_cost, sat
 from src.index.pipeline import assess_scenario

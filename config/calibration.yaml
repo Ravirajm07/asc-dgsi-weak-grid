@@ -4,14 +4,14 @@ n_trials: 120
 train_batches: 20     # Batches 0..19 for calibration/fitting; batches 20..29 held out for evaluation
 
 search_space:
-  tie_line_x_pu: [0.025, 0.085]
-  tie_line_xr: [6.0, 14.0]
-  ibr_rated_mva: [760.0, 840.0]
-  sg_xdpp_pu: [0.15, 0.25]
+  tie_line_x_pu: [0.0012, 0.0055]
+  tie_line_xr: [5.0, 14.0]
+  ibr_rated_mva: [770.0, 830.0]
+  sg_xdpp_pu: [0.16, 0.24]
   syncon_xdpp_pu: [0.12, 0.22]
   syncon_h_s: [1.2, 2.5]
   syncon_d_pu: [1.5, 3.5]
-  gfl_q_droop_pu: [0.005, 0.06]
+  gfl_q_droop_pu: [0.005, 0.045]
   gfm_virtual_damping_pu: [0.5, 1.2]
 
 objective_weights:
@@ -19,3 +19,31 @@ objective_weights:
   table7_raw: 3.0
   table8_layers: 2.0
   accuracy_and_order: 5.0
+
+bound_clamps:
+  zeta_min: [0.005, 0.04, 0.04, 0.20]
+  h2_norm: [0.05, 1.5, 2.0, 12.0]
+  eta_imp: [0.02, 0.25, 0.20, 1.10]
+  afl_gva: [0.2, 1.2, 1.5, 8.0]
+  scr: [0.4, 1.5, 2.0, 10.0]
+  vsf: [0.002, 0.02, 0.04, 0.25]
+  rho_local: [0.05, 0.30, 0.35, 0.98]
+
+joint_search_space:
+  afl_max: [4.5, 8.5]
+  scr_max: [5.5, 10.5]
+  vsf_max: [0.05, 0.18]
+  zeta_min: [0.004, 0.045]
+  zeta_max: [0.09, 0.20]
+  h2_min: [0.05, 0.60]
+  h2_max: [1.5, 8.0]
+  eta_min: [0.02, 0.35]
+  eta_max: [0.75, 1.35]
+  rho_min: [0.20, 0.55]
+  rho_max: [0.80, 0.96]
+  weight_range: [0.02, 0.35]
+
+joint_penalties:
+  class_mismatch: 2.5
+  trend_violation: 4.0
+  train_accuracy_reward: 25.0

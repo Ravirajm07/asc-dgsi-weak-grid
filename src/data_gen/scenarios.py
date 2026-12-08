@@ -63,11 +63,11 @@ def sample_stratified_configs(n_scenarios: int = 5000, seed: int = 42, n_batches
             delay_ms = float(rng.uniform(10.0, 110.0))
         else:
             # Severe ultra-weak / cyber-stressed regime (Marginal / Critical)
-            ires_pct = float(rng.uniform(74.0, 90.0))
+            ires_pct = float(rng.uniform(80.0, 90.0))
             mode = str(rng.choice(["GFL", "HYB", "GFM"], p=samp["stratum_probs_3"]))
             syncon_mvar = float(rng.choice([0.0, 50.0, 100.0], p=samp["syncon_probs_3"]))
-            pll_hz = float(rng.uniform(14.0, 25.0))
-            delay_ms = float(rng.uniform(35.0, 150.0))
+            pll_hz = float(rng.uniform(17.0, 25.0))
+            delay_ms = float(rng.uniform(75.0, 150.0))
 
         rows.append(
             {

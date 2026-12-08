@@ -35,7 +35,6 @@ def compute_jacobian_blocks(
     y_bus: np.ndarray,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Compute exact P, Q injections (Eqs. 4-5) and analytical Jacobian blocks (Eq. 6)."""
-    n = len(v_pu)
     g = y_bus.real
     b = y_bus.imag
 

@@ -22,6 +22,7 @@ network:
   sg_base_mva_default: 800.0
   sg_avr_droop_gain_pu: 15.0
   wscr_coupling_weight: 0.35
+  local_sg_coupling_scale: 0.55
   # Order in which synchronous generators (1-based IEEE 39 bus numbers) are progressively displaced
   # Bus 31 is slack and always retained; Bus 32 (distant western grid) is retained longest
   sg_displacement_order: [39, 38, 37, 30, 36, 35, 34, 33, 32]
@@ -135,9 +136,10 @@ dynamics:
   poi_freq_sc_weight: 0.35
   gfl_q_loop_base_gain: 0.30
   syncon_avr_scale: 0.05
-  sg_gfm_stiff_coeff: 1.15
-  pll_weak_damp_coeff: 0.30
-  pll_delay_damp_coeff: 0.20
+  sg_syncon_stiff_coeff: 2.6
+  sg_gfm_stiff_coeff: 2.2
+  pll_weak_damp_coeff: 0.38
+  pll_delay_damp_coeff: 0.22
 
 sampling:
   line_impedance_min: 0.90

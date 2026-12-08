@@ -22,7 +22,12 @@ from src.dynamics import (
 )
 from src.index.actions import ActionRecommendation, recommend_action
 from src.index.aggregator import classify_score, compute_asc_dgsi, get_weight_vector
-from src.index.layers import LayerScores, RawLayerInputs, compute_all_layers, get_effective_norm_config
+from src.index.layers import (
+    LayerScores,
+    RawLayerInputs,
+    compute_all_layers,
+    get_effective_norm_config,
+)
 from src.index.security_gates import SecurityGateStatus, evaluate_security_gates
 from src.network import (
     NetworkMeta,

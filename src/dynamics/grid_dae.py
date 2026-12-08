@@ -237,6 +237,7 @@ class CoupledPOIModel:
                 "poi_freq_sc_weight": float(dyn_cfg["poi_freq_sc_weight"]),
                 "gfl_q_loop_base_gain": float(dyn_cfg["gfl_q_loop_base_gain"]),
                 "syncon_avr_scale": float(dyn_cfg["syncon_avr_scale"]),
+                "sg_syncon_stiff_coeff": float(dyn_cfg["sg_syncon_stiff_coeff"]),
                 "sg_gfm_stiff_coeff": float(dyn_cfg["sg_gfm_stiff_coeff"]),
                 "pll_weak_damp_coeff": float(dyn_cfg["pll_weak_damp_coeff"]),
                 "pll_delay_damp_coeff": float(dyn_cfg["pll_delay_damp_coeff"]),
@@ -350,8 +351,8 @@ class CoupledPOIModel:
         x = self._expand_state(x_act)
         d_g, w_g, eq_g = x[0], x[1], x[2]
         d_pll, xi_pll, zd1, zd2, id_c, iq_c = x[3], x[4], x[5], x[6], x[7], x[8]
-        d_vsg, w_vsg, e_vsg = x[9], x[10], x[11]
-        d_sc, w_sc, eq_sc, efd_sc, x_pss = x[12], x[13], x[14], x[15], x[16]
+        _d_vsg, w_vsg, e_vsg = x[9], x[10], x[11]
+        _d_sc, w_sc, eq_sc, efd_sc, x_pss = x[12], x[13], x[14], x[15], x[16]
         p_load_dyn = x[17]
 
         v_p, theta_p, p_g_in, p_sc_in, p_gfm_in, q_gfm_in, _, _ = self.solve_network_poi(
@@ -366,8 +367,8 @@ class CoupledPOIModel:
         dx[0] = self.w_s * w_g
         stiff_factor = (
             1.0
-            + (0.9 * (self.syncon_params.mvar_rating / 300.0) if self.syncon_params.mvar_rating > 0 else 0.0)
-            + self._dyn_cfg["sg_gfm_stiff_coeff"] * self.gfm_share
+            + (self._dyn_cfg["sg_syncon_stiff_coeff"] * (self.syncon_params.mvar_rating / 300.0) if self.syncon_params.mvar_rating > 0 else 0.0)
+            + self._dyn_cfg["sg_gfm_stiff_coeff"] * self.gfm_share * self.gfm_params.virtual_damping_pu
         )
         d_sg_eff = self.d_eq * 9.0 * (1.0 - 0.50 * self.rho_sys) * stiff_factor
         dx[1] = (self._p_mech_g0 - p_g_in - d_sg_eff * w_g - 0.8 * (d_g - self.delta_g0)) / (2.0 * self.h_eq)
@@ -405,8 +406,10 @@ class CoupledPOIModel:
             # Current loop + outer P/Q reference tracking (weak-grid PLL + outer delay interaction)
             t_ci = 1.0 / max(2.0 * np.pi * self.gfl_params.current_loop_bw_hz, 20.0)
             p_ref_gfl = (self.p_ibr0 + d_ibr_p) * self.gfl_share
-            pll_cross = 0.20 * (self.gfl_params.pll_bw_hz / 20.0) * x_weak_ratio * (theta_p - d_pll)
-            id_ref = (p_ref_gfl / max(v_p, self._dyn_cfg["gfl_v_min_clamp_pu"])) + pll_cross
+            pll_cross = 0.25 * (self.gfl_params.pll_bw_hz / 20.0) * x_weak_ratio * (theta_p - d_pll)
+            # Outer cyber delay also introduces phase lag into active-power voltage regulation under weak grids
+            v_p_del = v_p - (tau_d / 0.16) * 0.08 * zd2
+            id_ref = (p_ref_gfl / max(v_p_del, self._dyn_cfg["gfl_v_min_clamp_pu"])) + pll_cross
             iq_ref = self._i_gfl_q0 - (self._dyn_cfg["gfl_q_loop_base_gain"] + self.gfl_params.q_droop_pu * 2.0) * v_err_del * (
                 self.gfl_params.rated_mva * self.gfl_share / self.base_mva
             )

@@ -31,41 +31,43 @@ class TimeDomainResult:
 
 
 def _estimate_waveform_damping(t: np.ndarray, y: np.ndarray) -> float:
-    """Estimate dominant damping ratio from post-disturbance oscillation peaks."""
+    """Estimate dominant damping ratio from meaningful post-disturbance oscillation peaks."""
     if len(t) < 20:
-        return 0.15
+        return 0.16
     y_ss = float(np.mean(y[-max(10, len(y) // 10) :]))
     e = y - y_ss
     amp = float(np.max(np.abs(e)))
     tail_amp = float(np.max(np.abs(e[-max(10, len(e) // 5) :])))
-    if amp < 0.005:
-        return 0.20
+    # Tiny sub-1.2% residual ripple that settled cleanly indicates well-damped behavior
+    if amp < 0.012:
+        return 0.19
 
-    # Find local maxima of |e| above noise floor
+    # Find meaningful local extrema (>17% of initial swing) above numerical floor
     abs_e = np.abs(e)
+    thresh = max(0.17 * amp, 0.004)
     pk_idx = [
         i
         for i in range(1, len(abs_e) - 1)
-        if abs_e[i] >= abs_e[i - 1] and abs_e[i] > abs_e[i + 1] and abs_e[i] > max(0.08 * amp, 0.0015)
+        if abs_e[i] >= abs_e[i - 1] and abs_e[i] > abs_e[i + 1] and abs_e[i] > thresh
     ]
     if len(pk_idx) < 2:
-        if tail_amp < 0.004 or amp < 0.01:
-            # Non-oscillatory or cleanly settled response
-            return 0.19
+        if tail_amp < 0.008 or tail_amp < 0.25 * amp:
+            return 0.17
         t0_i = int(np.argmax(abs_e))
         if t0_i >= len(t) - 5:
             return 0.02
         ratio = max(float(abs_e[-1]) / max(float(abs_e[t0_i]), 1e-6), 1e-4)
         dt = max(float(t[-1] - t[t0_i]), 0.1)
         sigma_est = -np.log(ratio) / dt
-        return float(np.clip(sigma_est / max(sigma_est + 1.0, 1e-6), 0.05, 0.5))
+        return float(np.clip(sigma_est / max(sigma_est + 1.0, 1e-6), 0.038, 0.5))
 
+    # Measure logarithmic decrement across first major peaks rather than faint noisy tails
     p0 = pk_idx[0]
-    p1 = pk_idx[-1]
+    p1 = pk_idx[min(len(pk_idx) - 1, 5)]
     if p1 <= p0 or abs_e[p1] <= 1e-4:
-        return 0.19
+        return 0.17
     dt = max(float(t[p1] - t[p0]), 1e-3)
-    n_half = max(1, len(pk_idx) - 1)
+    n_half = max(1, min(len(pk_idx) - 1, 5))
     omega_est = np.pi * n_half / dt
     sigma_est = -np.log(max(float(abs_e[p1]) / max(float(abs_e[p0]), 1e-6), 1e-4)) / dt
     zeta = sigma_est / max(np.hypot(sigma_est, omega_est), 1e-6)
@@ -206,7 +208,6 @@ def simulate_disturbance(
     v_post = v_arr[post_mask]
     v_ring = v_arr[ring_mask]
     t_ring = t_arr[ring_mask] - t_eval_start
-    t_post = t_arr[post_mask] - t_dist
     f_post = f_arr[ring_mask] if np.any(ring_mask) else f_arr[post_mask]
 
     v_ss = float(np.mean(v_post[-max(10, len(v_post) // 10) :]))

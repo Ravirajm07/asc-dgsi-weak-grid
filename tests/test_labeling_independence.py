@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import ast
-from pathlib import Path
 
 from src.config_loader import ROOT_DIR
 from src.data_gen.labeling import classify_time_domain_waveforms

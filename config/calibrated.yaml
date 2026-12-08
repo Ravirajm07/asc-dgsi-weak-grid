@@ -1,0 +1,69 @@
+seed: 42
+system:
+  tie_line_x_pu: 0.0017213773989176201
+  tie_line_xr: 7.059694746364354
+  ibr_rated_mva: 774.8596177746896
+  sg_xdpp_pu: 0.21479773389567872
+  syncon_xdpp_pu: 0.21962127903560066
+  gfl_q_droop_pu: 0.04389491617473777
+bounds:
+  afl_gva:
+    min: 0.2
+    max: 5.096103121300936
+  scr:
+    min: 0.4
+    max: 6.5460673938957274
+  zth_pu:
+    min: 0.015
+    max: 0.15
+  vsf:
+    min: 0.002
+    max: 0.16989878428461677
+  vlr:
+    min: 0.0
+    max: 0.6
+  zeta_min:
+    min: 0.01787018624442334
+    max: 0.09284116897259684
+  h2_norm:
+    min: 0.4254168596396202
+    max: 5.832606446410251
+  eta_imp:
+    min: 0.24572276146500388
+    max: 0.8155469591706626
+  delta_scr:
+    min: 0.0
+    max: 2.0
+  delta_zeta:
+    min: 0.0
+    max: 0.06
+  delta_eta:
+    min: 0.0
+    max: 0.35
+  delta_qsc:
+    min: 0.0
+    max: 1.0
+  pll_ratio:
+    min: 0.08
+    max: 0.45
+  delay_ratio:
+    min: 0.05
+    max: 1.0
+  dq_misalign_rad:
+    min: 0.0
+    max: 0.45
+  rho_local:
+    min: 0.4359478289235392
+    max: 0.8877211298551088
+layer_weights:
+- 0.2067562067562068
+- 0.23438423438423442
+- 0.07823607823607824
+- 0.16226116226116227
+- 0.08847508847508849
+- 0.030488030488030494
+- 0.032820032820032825
+- 0.1665791665791666
+metrics:
+  train_split_accuracy_pct: 73.235
+  heldout_split_accuracy_pct: 77.5

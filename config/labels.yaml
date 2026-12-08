@@ -12,33 +12,33 @@ simulation:
 
 criteria:
   secure:
-    max_v_dev_pu: 0.080
-    v_abs_min_pu: 0.92
-    v_abs_max_pu: 1.075
-    max_settling_s: 1.80
-    min_obs_damping: 0.075
-    max_freq_dev_hz: 0.65
-    max_rocof_hz_s: 2.50
-    max_isat_s: 0.10
-    max_pll_angle_deg: 55.0
+    max_v_dev_pu: 0.055
+    v_abs_min_pu: 0.94
+    v_abs_max_pu: 1.055
+    max_settling_s: 1.50
+    min_obs_damping: 0.080
+    max_freq_dev_hz: 0.35
+    max_rocof_hz_s: 1.80
+    max_isat_s: 0.08
+    max_pll_angle_deg: 35.0
   acceptable:
-    max_v_dev_pu: 0.120
-    v_abs_min_pu: 0.89
-    v_abs_max_pu: 1.095
-    max_settling_s: 2.80
-    min_obs_damping: 0.050
-    max_freq_dev_hz: 1.15
-    max_rocof_hz_s: 4.50
-    max_isat_s: 0.20
-    max_pll_angle_deg: 75.0
+    max_v_dev_pu: 0.090
+    v_abs_min_pu: 0.91
+    v_abs_max_pu: 1.080
+    max_settling_s: 2.50
+    min_obs_damping: 0.055
+    max_freq_dev_hz: 0.70
+    max_rocof_hz_s: 3.20
+    max_isat_s: 0.16
+    max_pll_angle_deg: 55.0
   marginal:
-    max_v_dev_pu: 0.170
-    v_abs_min_pu: 0.85
-    v_abs_max_pu: 1.125
-    max_settling_s: 4.20
-    min_obs_damping: 0.025
-    max_freq_dev_hz: 1.80
-    max_rocof_hz_s: 8.00
-    max_isat_s: 0.45
-    max_pll_angle_deg: 100.0
+    max_v_dev_pu: 0.145
+    v_abs_min_pu: 0.87
+    v_abs_max_pu: 1.115
+    max_settling_s: 4.00
+    min_obs_damping: 0.030
+    max_freq_dev_hz: 1.30
+    max_rocof_hz_s: 6.00
+    max_isat_s: 0.40
+    max_pll_angle_deg: 85.0
   # Any scenario exceeding marginal bounds or losing synchronism / diverging is labeled Critical.

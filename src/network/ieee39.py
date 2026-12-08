@@ -406,7 +406,8 @@ def compute_penetration_ratios(
         kappa_pg = float(np.clip(z_pg / max(z_pp, 1e-6), 0.05, 1.0))
         p_sg_eq += kappa_pg * p_g
 
-    # Scale coupling so local penetration tracks system displacement coherently
+    # Scale coupling so local penetration tracks system displacement coherently (C1 ~0.25 -> C4 ~0.88)
+    sg_scale = float(load_system_config()["network"]["local_sg_coupling_scale"])
     p_sc_eq = 0.0
-    rho_local = p_r_p / max(p_r_p + p_sc_eq + 0.16 * p_sg_eq, 1e-6)
+    rho_local = p_r_p / max(p_r_p + p_sc_eq + sg_scale * p_sg_eq, 1e-6)
     return float(np.clip(rho_sys, 0.0, 1.0)), float(np.clip(rho_local, 0.0, 1.0))
