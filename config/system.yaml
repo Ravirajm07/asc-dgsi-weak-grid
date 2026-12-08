@@ -118,8 +118,8 @@ screening:
   gamma_lim: 0.45
 
 dynamics:
-  h2_disturbance_scale: [0.10, 0.08, 0.05]   # [dP_IBR, dP_load, d_theta_PLL]
-  h2_output_scale: [1.0, 2.5]                # [dV_p, df_p/f_0]
+  h2_disturbance_scale: [0.35, 0.28, 0.22]   # [dP_IBR, dP_load, d_theta_PLL]
+  h2_output_scale: [4.2, 6.0]                # [dV_p, df_p/f_0]
   impedance_f_min_hz: 0.5
   impedance_f_max_hz: 100.0
   impedance_n_points: 120
@@ -133,3 +133,8 @@ dynamics:
   gfl_v_min_clamp_pu: 0.45
   poi_freq_sg_weight: 0.65
   poi_freq_sc_weight: 0.35
+  gfl_q_loop_base_gain: 0.30
+  syncon_avr_scale: 0.05
+  sg_gfm_stiff_coeff: 1.15
+  pll_weak_damp_coeff: 0.30
+  pll_delay_damp_coeff: 0.20
