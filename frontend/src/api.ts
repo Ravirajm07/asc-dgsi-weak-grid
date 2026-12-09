@@ -11,6 +11,10 @@ export function getMonitorWsUrl(): string {
   return `${proto}//${window.location.host}/ws/monitor`;
 }
 
+export function getFigureUrl(filename: string): string {
+  return `${BASE_URL}/api/figures/${filename}`;
+}
+
 export async function postAssess(payload: AssessRequestPayload): Promise<AssessResponsePayload> {
   const res = await fetch(`${BASE_URL}/api/assess`, {
     method: "POST",

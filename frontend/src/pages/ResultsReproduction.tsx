@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getAllResults } from "../api";
+import { getAllResults, getFigureUrl } from "../api";
 
 interface Props {
   dark: boolean;
@@ -97,7 +97,7 @@ export function ResultsReproduction({ dark }: Props) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {(res.figures || []).map((fname: string) => (
             <div key={fname} className="rounded-lg border border-slate-700/40 p-2 bg-white">
-              <img src={`/api/figures/${fname}`} alt={fname} className="w-full h-auto" />
+              <img src={getFigureUrl(fname)} alt={fname} className="w-full h-auto" />
             </div>
           ))}
         </div>
